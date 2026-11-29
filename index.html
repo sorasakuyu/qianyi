@@ -4,16 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff7fa">
-  <meta name="description" content="域名变更通知：网站域名由 .vip 更换为 .top，域名的其他内容保持不变。">
-  <title>域名变更通知 · sorasakuyu.top</title>
+  <meta name="description" content="域名变更通知：网站域名已更换为 azumi-yu.top，请使用新地址访问。">
+  <title>域名变更通知 · azumi-yu.top</title>
   <link rel="icon" type="image/svg+xml" href="assist/img/logo.svg">
 
   <!--
     ============================================================
-    域名会根据访问者的地址自动生成：
-    · 访问 .top 域名时，显示 当前域名.vip → 当前域名.top
-    · 访问 .vip 域名时，显示 当前域名.vip → 当前域名.top
-    · 本地打开或无法识别时，使用脚本中的 FALLBACK_HOST（默认 sorasakuyu.top）
+    目标地址固定为 azumi-yu.top：
+    · 复制按钮复制的始终是新域名 azumi-yu.top
+    · 通过旧域名（sorasaku.vip / sorasaku.top）访问时，会额外提示更新地址
     ============================================================
   -->
 
@@ -483,7 +482,7 @@
   <div class="blob blob--3" aria-hidden="true"></div>
 
   <main class="card">
-    <img class="logo" src="assist/img/logo.svg" alt="sorasaku Yu">
+    <img class="logo" src="assist/img/logo.svg" alt="Azumi Yu">
 
     <span class="eyebrow">重要通知 · Service Notice</span>
 
@@ -491,19 +490,19 @@
 
     <p class="lead">
       我们已更换服务商。由于部分原因，我们与过去的服务商结束合作，
-      网站的域名地址将由 <span class="suffix">.vip</span> 更换为
-      <span class="suffix">.top</span>。<br>
-      域名的<strong>其他内容保持不变</strong>，仅后缀发生变化，请及时更新您的访问地址。
+      网站的域名地址将由 <span class="suffix">sorasaku.vip</span> 更换为
+      <span class="suffix">azumi-yu.top</span>。<br>
+      请及时更新您的访问地址，网站内容与服务不受影响。
     </p>
 
     <div class="old-tip" id="oldDomainTip" role="alert" hidden>
-      您正在使用旧域名访问，请将地址更新为 <b>.top</b>
+      您正在使用旧域名访问，请将地址更新为 <b>azumi-yu.top</b>
     </div>
 
     <section class="switch" aria-label="域名变更对比">
       <div class="domain domain--old">
         <span class="domain__label">旧域名 · 已停止使用</span>
-        <span class="domain__name"><span data-domain-base>sorasaku</span><span class="tld">.vip</span></span>
+        <span class="domain__name"><span>sorasaku</span><span class="tld">.vip</span></span>
       </div>
 
       <div class="arrow" aria-hidden="true">
@@ -515,7 +514,7 @@
 
       <div class="domain domain--new">
         <span class="domain__label">新域名 · 请使用此地址</span>
-        <span class="domain__name"><span class="name-part" data-domain-base>sorasaku</span><span class="tld">.top</span></span>
+        <span class="domain__name"><span class="name-part">azumi-yu</span><span class="tld">.top</span></span>
         <button class="copy" type="button" id="copyBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="12" height="12" rx="2.5"></rect>
@@ -527,41 +526,27 @@
     </section>
 
     <ul class="notes">
-      <li><strong>域名其余部分不变</strong>：仅将后缀 .vip 更换为 .top，网站内容与服务不受影响。</li>
+      <li><strong>旧域名已停用</strong>：sorasaku.vip / sorasaku.top 均不再使用，请改用 azumi-yu.top 访问本站。</li>
       <li><strong>请同步更新</strong>：浏览器收藏夹、已保存的链接、二维码及外部引用中的旧地址。</li>
     </ul>
 
     <p class="apology">对由此带来的不便，我们深表歉意，感谢您的理解与支持。</p>
 
-    <p class="signature">© 2026 sorasaku Yu · 个人网站</p>
+    <p class="signature">© 2026 Azumi Yu · 个人网站</p>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">新域名已复制到剪贴板</div>
 
   <script>
     (function () {
-      var OLD_SUFFIX = ".vip";
-      var NEW_SUFFIX = ".top";
-      // 本地打开或无法识别访问域名时使用的默认地址，可按需修改
-      var FALLBACK_HOST = "sorasaku.top";
+      // 新域名固定为该地址，复制按钮复制的也是它
+      var NEW_DOMAIN = "azumi-yu.top";
+      // 已停用的旧域名，访问时额外提示更新
+      var OLD_HOSTS = ["sorasaku.vip", "www.sorasaku.vip", "sorasaku.top", "www.sorasaku.top"];
 
       var host = (window.location.hostname || "").toLowerCase().replace(/\.+$/, "");
-      var NEW_DOMAIN;
-      var visitingOld = false;
+      var visitingOld = OLD_HOSTS.indexOf(host) !== -1;
 
-      if (host.slice(-NEW_SUFFIX.length) === NEW_SUFFIX) {
-        NEW_DOMAIN = host;
-      } else if (host.slice(-OLD_SUFFIX.length) === OLD_SUFFIX) {
-        visitingOld = true;
-        NEW_DOMAIN = host.slice(0, -OLD_SUFFIX.length) + NEW_SUFFIX;
-      } else {
-        NEW_DOMAIN = FALLBACK_HOST;
-      }
-
-      var base = NEW_DOMAIN.slice(0, -NEW_SUFFIX.length);
-      document.querySelectorAll("[data-domain-base]").forEach(function (el) {
-        el.textContent = base;
-      });
       document.title = "域名变更通知 · " + NEW_DOMAIN;
 
       if (visitingOld) {
